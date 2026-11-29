@@ -183,18 +183,24 @@ module Main
 
     #calendar.total_minutes += args.state.time_scale
 
-    update_calendar(calendar)
+    intervals = update_calendar(calendar)
     update_moon_sprite(calendar)
 
-    # Update hourly
-    # update_weather(args)
-    # update_environment(args)
+    if intervals.include?(:hour)
+      # Update hourly
+      # puts "Hour @ #{args.state.calendar}"
+      # update_weather(args)
+      # update_environment(args)
+    end
 
-    # Update Daily
-    # update_plants(args)
-    # update_trees(args)
-    # update_animals(args)
-    # update_buildings(args)
+    if intervals.include?(:day)
+      # Update Daily
+      # puts "Day @ #{args.state.calendar}"
+      # update_plants(args)
+      # update_trees(args)
+      # update_animals(args)
+      # update_buildings(args)
+    end
   end
 
   def update_render_target args

@@ -1,4 +1,5 @@
 require('app/farming_cal.rb')
+require('app/farming_env.rb')
 
 module Main
   def init args
@@ -100,7 +101,10 @@ module Main
       planted_day: 12,
       growth: 0,
       growth_stages: 5,
+      growth_rate: 1.0,
       water_consumption: 0.5,
+      min_temperature: 10,
+      max_temperature: 35,
       health: 100
     }
   end
@@ -127,7 +131,7 @@ module Main
   end
 
   def update_plants args
-    args.plants.each do |id, plant|
+    args.state.plants.each do |id, plant|
       tile = world_map[plant.y][plant.x]
       update_plant(plant, args.state.environment, tile)
     end
@@ -160,7 +164,7 @@ module Main
   end
 
   def update_trees args
-    args.trees.each do |id, tree|
+    args.state.trees.each do |id, tree|
       tile = world_map[tree.y][tree.x]
       update_tree(tree, args.state.environment, tile)
     end
@@ -180,9 +184,6 @@ module Main
 
   def update_world args
     calendar = args.state.calendar
-
-    #calendar.total_minutes += args.state.time_scale
-
     intervals = update_calendar(calendar)
     update_moon_sprite(calendar)
 
@@ -190,14 +191,14 @@ module Main
       # Update hourly
       # puts "Hour @ #{args.state.calendar}"
       # update_weather(args)
-      # update_environment(args)
+      update_environment(args)
     end
 
     if intervals.include?(:day)
       # Update Daily
       # puts "Day @ #{args.state.calendar}"
-      # update_plants(args)
-      # update_trees(args)
+      update_plants(args)
+      update_trees(args)
       # update_animals(args)
       # update_buildings(args)
     end
@@ -220,6 +221,7 @@ module Main
                      target_h: args.state.window.h,
                      path: :scene}
     render_cal(args)
+    render_env(args)
   end
 
   def tick args

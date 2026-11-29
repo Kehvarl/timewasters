@@ -1,6 +1,7 @@
 module Main
 
     def update_calendar calendar
+      intervals = []
       calendar.total_minutes += 1
 
       total = calendar.total_minutes
@@ -22,6 +23,21 @@ module Main
       end
 
       calendar.moon_day = total_days % 28
+
+      if calendar.minute == 0
+        intervals << :hour
+        if calendar.hour == 0
+          intervals << :day
+          if calendar.day == 1
+            intervals << :month
+            if calendar.month == 1
+              intervals << :year
+            end
+          end
+        end
+      end
+
+      return intervals
     end
 
     def update_moon_sprite calendar

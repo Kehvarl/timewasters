@@ -4,8 +4,10 @@ module Main
     calendar = args.state.calendar
     environment = args.state.environment
 
-    environment[:sunlight] = calculate_sunlight(calendar)
-    environment[:temperature] = calculate_temperature(calendar, environment)
+    environment.sunlight = calculate_sunlight(calendar)
+    environment.sunlight_max = 1.0 # Eventually we will have seasonal variations
+    environment.temperature = calculate_temperature(calendar, environment)
+    environment.temperature_high = daily_max_temperature(calendar)
   end
 
   def calculate_sunlight calendar
@@ -37,6 +39,17 @@ module Main
     daily_variation = Math.sin(((hour - 9.0) / 24.0) * Math::PI * 2) * 6.0
 
     base + daily_variation
+  end
+
+  def daily_max_temperature calendar
+    seasonal_temperature = {
+      spring: 18.0,
+      summer: 30.0,
+      autumn: 20.0,
+      winter: 8.0
+    }
+
+    seasonal_temperature[calendar[:season]] + 6.0
   end
 
   def render_env args

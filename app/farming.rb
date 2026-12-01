@@ -2,6 +2,50 @@ require('app/farming_cal.rb')
 require('app/farming_env.rb')
 
 module Main
+
+  PLANTS = {
+    corn: {
+      growth_stages: 5,
+      stage_sprites: [
+        'sprites/square/green.png',
+        'sprites/square/green.png',
+        'sprites/square/red.png',
+        'sprites/square/orange.png',
+        'sprites/square/yellow.png'
+      ],
+      growth_rate: 1.0,
+      water_consumption: 0.5,
+      min_temperature: 10,
+      max_temperature: 35
+    },
+    wheat: {
+      growth_stages: 5,
+      stage_sprites: [
+        'sprites/circle/green.png',
+        'sprites/circle/green.png',
+        'sprites/circle/red.png',
+        'sprites/circle/orange.png',
+        'sprites/circle/yellow.png'
+      ],
+      growth_rate: 1.0,
+      water_consumption: 0.25,
+      min_temperature: 5,
+      max_temperature: 40
+    },
+    strawberry: {
+      growth_stages: 3,
+      stage_sprites: [
+        'sprites/hexagon/green.png',
+        'sprites/hexagon/indigo.png',
+        'sprites/hexagon/red.png'
+      ],
+      growth_rate: 0.5,
+      water_consumption: 1,
+      min_temperature: 10,
+      max_temperature: 35
+    },
+  }
+
   def init args
     args.state.window = {x:0, y:0, w:1280, h:720}
     args.outputs[:scene].w = 1280
@@ -71,7 +115,9 @@ module Main
 
     args.state.environment = {
       sunlight: 0.8,
-      temperature: 22
+      sunlight_max: 1.0,
+      temperature: 22,
+      temperature_high: 25
     }
 
     args.state.world_map = Array.new(54) do
@@ -93,18 +139,19 @@ module Main
     args.state.buildings = {}
   end
 
-  def plant_prototype
+  def make_plant x, y, type=:corn
+    prototype = PLANTS[type]
+
+    if not prototype
+      return nil
+    end
+
     {
-      x: 20,
-      y: 15,
-      type: :corn,
-      planted_day: 12,
+      x: x,
+      y: y,
+      type: type,
+      planted_day: 0,
       growth: 0,
-      growth_stages: 5,
-      growth_rate: 1.0,
-      water_consumption: 0.5,
-      min_temperature: 10,
-      max_temperature: 35,
       health: 100
     }
   end
@@ -138,11 +185,13 @@ module Main
   end
 
   def update_plant plant, environment, tile
+    prototype = PLANTS[plant.type]
+
     if plant.health <= 0
       return
     end
 
-    if not environment.temperature.between?(plant.min_temperature, plant.max_temperature)
+    if not environment.temperature_high.between?(prototype.min_temperature, prototype.max_temperature)
       return
     end
 
@@ -154,13 +203,13 @@ module Main
       return
     end
 
-    growth = plant.growth_rate
+    growth = prototype.growth_rate
 
-    growth *= environment.sunlight
+    growth *= environment.sunlight_max
     growth *= tile.fertility / 100.0
 
     plant.growth += growth
-    tile.water -= plant.water_consumption
+    tile.water -= prototype.water_consumption
   end
 
   def update_trees args

@@ -1,0 +1,44 @@
+module Main
+  PLANTS = {
+    corn: {
+      growth_stages: 5,
+      stage_sprites: [
+        'sprites/square/green.png',
+        'sprites/square/green.png',
+        'sprites/square/red.png',
+        'sprites/square/orange.png',
+        'sprites/square/yellow.png'
+      ],
+      growth_rate: 1.0,
+      water_consumption: 0.5,
+      min_temperature: 10,
+      max_temperature: 35
+    },
+    wheat: {
+      growth_stages: 5,
+      stage_sprites: [
+        'sprites/circle/green.png',
+        'sprites/circle/green.png',
+        'sprites/circle/red.png',
+        'sprites/circle/orange.png',
+        'sprites/circle/yellow.png'
+      ],
+      growth_rate: 1.0,
+      water_consumption: 0.25,
+      min_temperature: 5,
+      max_temperature: 40
+    },
+    strawberry: {
+      growth_stages: 3,
+      stage_sprites: [
+        'sprites/hexagon/green.png',
+        'sprites/hexagon/indigo.png',
+        'sprites/hexagon/red.png'
+      ],
+      growth_rate: 0.5,
+      water_consumption: 1,
+      min_temperature: 10,
+      max_temperature: 35
+    },
+  }
+end

@@ -1,51 +1,9 @@
 require('app/farming_cal.rb')
 require('app/farming_env.rb')
+require('app/farming_prototypes.rb')
+require('app/farming_plants.rb')
 
 module Main
-
-  PLANTS = {
-    corn: {
-      growth_stages: 5,
-      stage_sprites: [
-        'sprites/square/green.png',
-        'sprites/square/green.png',
-        'sprites/square/red.png',
-        'sprites/square/orange.png',
-        'sprites/square/yellow.png'
-      ],
-      growth_rate: 1.0,
-      water_consumption: 0.5,
-      min_temperature: 10,
-      max_temperature: 35
-    },
-    wheat: {
-      growth_stages: 5,
-      stage_sprites: [
-        'sprites/circle/green.png',
-        'sprites/circle/green.png',
-        'sprites/circle/red.png',
-        'sprites/circle/orange.png',
-        'sprites/circle/yellow.png'
-      ],
-      growth_rate: 1.0,
-      water_consumption: 0.25,
-      min_temperature: 5,
-      max_temperature: 40
-    },
-    strawberry: {
-      growth_stages: 3,
-      stage_sprites: [
-        'sprites/hexagon/green.png',
-        'sprites/hexagon/indigo.png',
-        'sprites/hexagon/red.png'
-      ],
-      growth_rate: 0.5,
-      water_consumption: 1,
-      min_temperature: 10,
-      max_temperature: 35
-    },
-  }
-
   def init args
     args.state.window = {x:0, y:0, w:1280, h:720}
     args.outputs[:scene].w = 1280
@@ -139,23 +97,6 @@ module Main
     args.state.buildings = {}
   end
 
-  def make_plant x, y, type=:corn
-    prototype = PLANTS[type]
-
-    if not prototype
-      return nil
-    end
-
-    {
-      x: x,
-      y: y,
-      type: type,
-      planted_day: 0,
-      growth: 0,
-      health: 100
-    }
-  end
-
   def tree_prototype
     {
       type: :oak,
@@ -177,44 +118,9 @@ module Main
     }
   end
 
-  def update_plants args
-    args.state.plants.each do |id, plant|
-      tile = world_map[plant.y][plant.x]
-      update_plant(plant, args.state.environment, tile)
-    end
-  end
-
-  def update_plant plant, environment, tile
-    prototype = PLANTS[plant.type]
-
-    if plant.health <= 0
-      return
-    end
-
-    if not environment.temperature_high.between?(prototype.min_temperature, prototype.max_temperature)
-      return
-    end
-
-    if tile.water <= 0
-      return
-    end
-
-    if tile.fertility <= 0
-      return
-    end
-
-    growth = prototype.growth_rate
-
-    growth *= environment.sunlight_max
-    growth *= tile.fertility / 100.0
-
-    plant.growth += growth
-    tile.water -= prototype.water_consumption
-  end
-
   def update_trees args
     args.state.trees.each do |id, tree|
-      tile = world_map[tree.y][tree.x]
+      tile = args.state.world_map[tree.y][tree.x]
       update_tree(tree, args.state.environment, tile)
     end
   end
@@ -241,12 +147,12 @@ module Main
       # puts "Hour @ #{args.state.calendar}"
       # update_weather(args)
       update_environment(args)
+      update_plants(args)
     end
 
     if intervals.include?(:day)
       # Update Daily
       # puts "Day @ #{args.state.calendar}"
-      update_plants(args)
       update_trees(args)
       # update_animals(args)
       # update_buildings(args)

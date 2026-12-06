@@ -68,14 +68,20 @@ module Main
     }
 
     args.state.weather = {
-
+      type: :clear,
+      cloud_cover: 0.0,
+      temperature_modifier: 0.0,
+      sunlight_modifier: 1.0,
+      wind_modifier: 0.0
     }
 
     args.state.environment = {
       sunlight: 0.8,
       sunlight_max: 1.0,
       temperature: 22,
-      temperature_high: 25
+      temperature_high: 25,
+      humidity: 0.5,
+      wind: 0.0,
     }
 
     args.state.world_map = Array.new(54) do

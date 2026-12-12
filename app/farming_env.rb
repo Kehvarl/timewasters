@@ -2,10 +2,13 @@ module Main
 
   def update_environment args
     calendar = args.state.calendar
+    weather = args.state.weather
     environment = args.state.environment
 
     environment.sunlight = calculate_sunlight(calendar)
-    environment.sunlight_max = 1.0 # Eventually we will have seasonal variations
+    environment.sunlight *= weather.sunlight_modifier
+    # Daily Mx should eventually have seasonal variations
+    environment.sunlight_max = 1.0 * weather.sunlight_modifier
     environment.temperature = calculate_temperature(calendar, environment)
     environment.temperature_high = daily_max_temperature(calendar)
   end

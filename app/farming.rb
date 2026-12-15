@@ -44,6 +44,9 @@ module Main
   # Month/Moon?
   # Day
   # Weather
+  # Temperature
+    # Each hour, increase or decrease based on sunlight and season?
+    # Weather events cause temperature boosts or dips
   # Plant growth Cycles
   # Player Hunger
   # Player Energy
@@ -51,10 +54,6 @@ module Main
   # We could have Focus/Mental Energy for learning Stuff
   # And Energy/Tiredness for Doing stuff.
 
-  # Simulation
-  # Global Tick: Minutes
-    # Update Global calendar`
-    # On trigger boundaries, update components
 
   def init_world args
     args.state.time_scale = 1

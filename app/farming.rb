@@ -41,7 +41,7 @@ module Main
 
   # Cycles
   # Year/Seasons
-  # Month/Moon?
+  # Month/Moon
   # Day
   # Weather
   # Temperature

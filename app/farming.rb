@@ -32,7 +32,7 @@ module Main
 
   # Starting to think about the actual farm simulation
   # What do crops need?
-  # PRepared Soil
+  # Prepared Soil
   # Planted
   # Watered
   # Correct sun

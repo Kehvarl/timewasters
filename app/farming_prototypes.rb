@@ -41,4 +41,31 @@ module Main
       max_temperature: 35
     },
   }
+
+  TREES = {
+    oak: {
+      growth_rate: 0.025,
+      growth_stages: 3,
+      stage_sprites: [
+        'sprites/circle/green.png',
+        'sprites/circle/indigo.png',
+        'sprites/circle/red.png'
+      ],
+      fruit: nil,
+      wood_type: :hardwood,
+      wood_production: 5,
+    },
+    pine: {
+      growth_rate: 0.1,
+      growth_stages: 3,
+      stage_sprites: [
+        'sprites/triangle/green.png',
+        'sprites/triangle/indigo.png',
+        'sprites/triangle/red.png'
+      ],
+      fruit: nil,
+      wood_type: :softwood,
+      wood_production: 2,
+    },
+  }
 end

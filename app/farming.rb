@@ -107,16 +107,6 @@ module Main
     args.state.buildings = {}
   end
 
-  def tree_prototype
-    {
-      type: :oak,
-      age: 120,
-      health: 100,
-      fruit: nil,
-      wood: 80
-    }
-  end
-
   def building_prototype
     {
       type: :barn,

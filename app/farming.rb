@@ -107,17 +107,6 @@ module Main
     args.state.buildings = {}
   end
 
-  def building_prototype
-    {
-      type: :barn,
-      x: 20,
-      y: 15,
-      w: 4,
-      h: 3,
-      condition: 100
-    }
-  end
-
   def update_trees args
     args.state.trees.each do |id, tree|
       tile = args.state.world_map[tree.y][tree.x]

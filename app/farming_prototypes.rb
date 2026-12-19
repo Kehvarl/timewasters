@@ -68,4 +68,19 @@ module Main
       wood_production: 2,
     },
   }
+
+  BUILDINGS = {
+    barn: {
+      w: 4,
+      h: 3,
+      build_cost: {}
+      build_time: {}
+      build_stages: 3,
+      stage_sprites: [
+        'sprites/hexagon/orange.png',
+        'sprites/square/orange.png',
+        'sprites/square/red.png'
+      ],
+    }
+  }
 end

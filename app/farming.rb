@@ -92,6 +92,7 @@ module Main
       Array.new(96) do
         {
           terrain: :grass,
+          sprite: 'sprites/square/green.png',
           plant_id: nil,
           tree_id: nil,
           building_id: nil,
@@ -151,7 +152,8 @@ module Main
   def update_render_target args
     args.state.world_map.each_with_index do |row, y|
       row.each_with_index do |tile, x|
-        args.outputs[:scene].primitives << {x:x*40, y:680 - y*40, w:40, h:40, path:'sprites/square/green.png'}.sprite!
+        args.outputs[:scene].primitives << {x:x*40, y:680 - y*40, w:40, h:40,
+                                            path:tile.sprite}.sprite!
       end
     end
   end

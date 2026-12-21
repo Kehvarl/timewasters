@@ -90,9 +90,11 @@ module Main
 
     args.state.world_map = Array.new(54) do
       Array.new(96) do
+        T = TERRAIN.keys.sample()
+        puts(T)
         {
-          terrain: :grass,
-          sprite: 'sprites/square/green.png',
+          terrain: T,
+          sprite: TERRAIN[T].sprite,
           plant_id: nil,
           tree_id: nil,
           building_id: nil,

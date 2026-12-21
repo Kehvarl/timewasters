@@ -1,4 +1,15 @@
 module Main
+  TERRAIN = {
+    grass: {
+      sprite: 'sprites/square/green.png',
+    },
+    rough_grass: {
+      sprite: 'sprites/square/blue.png',
+    },
+    path: {
+      sprite: 'sprites/square/yellow.png',
+    },
+  }
   PLANTS = {
     corn: {
       growth_stages: 5,

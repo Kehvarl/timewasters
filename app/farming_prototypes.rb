@@ -78,6 +78,18 @@ module Main
       wood_type: :softwood,
       wood_production: 2,
     },
+    apple: {
+      growth_rate: 0.05,
+      growth_stages: 3,
+      stage_sprites: [
+        'sprites/triangle/green.png',
+        'sprites/triangle/indigo.png',
+        'sprites/triangle/red.png'
+      ],
+      fruit: :apple,
+      wood_type: :softwood,
+      wood_production: 2,
+    },
   }
 
   BUILDINGS = {

@@ -91,7 +91,6 @@ module Main
     args.state.world_map = Array.new(54) do
       Array.new(96) do
         T = TERRAIN.keys.sample()
-        puts(T)
         {
           terrain: T,
           sprite: TERRAIN[T].sprite,

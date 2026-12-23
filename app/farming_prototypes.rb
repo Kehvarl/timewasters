@@ -93,6 +93,16 @@ module Main
   }
 
   BUILDINGS = {
+    house: {
+      w: 3,
+      h: 2,
+      build_cost: {},
+      build_time: {},
+      build_stages: 1,
+      stage_sprites: [
+        'sprites/square/orange.png',
+      ],
+    },
     barn: {
       w: 4,
       h: 3,
@@ -104,6 +114,6 @@ module Main
         'sprites/square/orange.png',
         'sprites/square/red.png'
       ],
-    }
+    },
   }
 end

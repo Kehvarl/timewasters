@@ -178,7 +178,6 @@ module Main
     end
 
     update_world(args)
-
     update_render_target (args)
 
     render(args)

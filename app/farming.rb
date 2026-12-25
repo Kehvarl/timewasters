@@ -14,7 +14,7 @@ module Main
   # Sprites, Tiles, map
   # Crop-growing - Corn, Wheat, Beans, Fruits?
   # Non-food crops - Flowers (Bees, Trade),
-  # Some traking mechanic?
+  # Some tracking mechanic?
   # Other sources of stuff?
   # Hunting - Rabbits, Deer, Birds
   # Fishing - Fish.  A few types

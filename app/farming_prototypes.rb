@@ -1,4 +1,11 @@
 module Main
+  DAYS = {
+    0: {
+      title: "New Year's Day",
+      weather: {},
+      events: {},
+    },
+  }
   TERRAIN = {
     grass: {
       sprite: 'sprites/square/green.png',

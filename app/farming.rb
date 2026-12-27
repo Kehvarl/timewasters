@@ -71,6 +71,14 @@ module Main
       total_minutes: 0,
     }
 
+    args.state.daily_events = {
+      0: [{
+        title: "New Year's Day",
+        weather: {},
+        actions: {},
+      },],
+    }
+
     args.state.weather = {
       type: :clear,
       cloud_cover: 0.0,
@@ -107,14 +115,6 @@ module Main
     args.state.plants = {}
     args.state.trees = {}
     args.state.buildings = {}
-
-    args.state.daily_events = {
-      0: [{
-        title: "New Year's Day",
-        weather: {},
-        events: {},
-      },],
-    }
   end
 
   def update_trees args

@@ -71,13 +71,14 @@ module Main
       total_minutes: 0,
     }
 
-    args.state.daily_events = {
-      0: [{
+    args.state.daily_events = [
+      [{
         title: "New Year's Day",
         weather: {},
         actions: {},
-      },],
-    }
+       },
+      ],
+    ]
 
     args.state.weather = {
       type: :clear,

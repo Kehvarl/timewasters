@@ -132,8 +132,12 @@ module Main
 
     # Check for Changes
     # Age
+    tree.age += 1
+
     # Fruit
     # Growth (Size, Wood qty, etc)
+    tree.growth += tree.growth_rate
+    # Calculate Growth Stage and wood quantity
 
   end
 

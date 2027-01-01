@@ -135,9 +135,10 @@ module Main
     tree.age += 1
 
     # Fruit
-      # PErhaps fruit needs to know season.
+      # Perhaps fruit needs to know season.
       # OR perhaps certain seasons have fruit_growth_rate
       # Or just spawn new every day.
+      # Fruit % chance, increase fruit unless at max_fruit.
 
     # Growth (Size, Wood qty, etc)
     tree.growth += tree.growth_rate

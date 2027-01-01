@@ -62,7 +62,9 @@ module Main
         'sprites/circle/indigo.png',
         'sprites/circle/red.png'
       ],
+      fruit_chance: 0.00,
       fruit: nil,
+      fruit_max: 0,
       wood_type: :hardwood,
       wood_production: 5,
     },
@@ -74,7 +76,9 @@ module Main
         'sprites/triangle/indigo.png',
         'sprites/triangle/red.png'
       ],
+      fruit_chance: 0.00,
       fruit: nil,
+      fruit_max: 0,
       wood_type: :softwood,
       wood_production: 2,
     },
@@ -87,6 +91,7 @@ module Main
         'sprites/triangle/red.png'
       ],
       fruit_chance: 0.33,
+      fruit_max: 5,
       fruit: :apple,
       wood_type: :softwood,
       wood_production: 2,

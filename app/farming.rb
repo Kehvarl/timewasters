@@ -138,6 +138,7 @@ module Main
       # PErhaps fruit needs to know season.
       # OR perhaps certain seasons have fruit_growth_rate
       # Or just spawn new every day.
+
     # Growth (Size, Wood qty, etc)
     tree.growth += tree.growth_rate
     # Calculate Growth Stage and wood quantity

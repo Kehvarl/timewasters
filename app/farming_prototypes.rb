@@ -86,6 +86,7 @@ module Main
         'sprites/triangle/indigo.png',
         'sprites/triangle/red.png'
       ],
+      fruit_chance: 0.33,
       fruit: :apple,
       wood_type: :softwood,
       wood_production: 2,

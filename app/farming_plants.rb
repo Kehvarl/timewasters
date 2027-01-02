@@ -1,8 +1,6 @@
 module Main
   def make_plant x, y, type=:corn
-    prototype = PLANTS[type]
-
-    if not prototype
+    if not PLANTS[type]
       return nil
     end
 

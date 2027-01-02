@@ -75,7 +75,7 @@ module Main
       [{
         title: "New Year's Day",
         weather: {},
-        actions: {:solstice_star, :fireworks},
+        actions: [:solstice_star, :fireworks],
        },
       ],
     ]
